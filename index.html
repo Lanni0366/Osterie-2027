@@ -82,6 +82,7 @@ main{flex:1;min-height:0;position:relative;border-top:1px solid var(--line)}
 .dot{fill:var(--dot);stroke:var(--dot-ring);stroke-width:1.2px;vector-effect:non-scaling-stroke}
 .dot.mine{fill:var(--mine)}
 .dot.top{fill:var(--surface);stroke:var(--accent);stroke-width:2.4px}
+.dot.gr{fill:var(--surface);stroke:var(--accent);stroke-width:1.3px}
 .tag.top{background:var(--accent);color:var(--on-accent);font-weight:700}
 .dot.dim{opacity:.38}
 .dot.fav{stroke-width:2.4px}
@@ -231,19 +232,23 @@ const inBase=w=>BASE.some(b=>b[0]===w.n&&b[1]===w.o&&b[2]===w.pv);
 /* Top 50 Il Mattino 2027: erfasst sind 37 von 50 Plätzen (Plätze 10 bis 18 und 47 bis 50 fehlen noch) */
 const TOPN=[["Mimì alla Ferrovia", "Napoli", "NA", 1], ["Roscioli Salumeria con Cucina", "Roma", "RM", 2], ["Antica Osteria del Mirasole", "San Giovanni in Persiceto", "BO", 3], ["Trattoria Da Burde", "Firenze", "FI", 7], ["Ristorante Al Cambio", "Bologna", "BO", 8], ["Osteria Ophis", "Offida", "AP", 19], ["I Banchi", "Ragusa", "RG", 22], ["La Sangiovesa", "Santarcangelo di Romagna", "RN", 23], ["Mammaròssa", "Avezzano", "AQ", 24], ["Osteria della Villetta", "Palazzolo sull'Oglio", "BS", 27], ["Ai Due Platani", "Coloreto", "PR", 28, "Parma"], ["Stecca", "Roma", "RM", 30], ["Antica Trattoria Ballotta", "Torreglia", "PD", 33], ["Taverna Kerkira", "Bagnara Calabra", "RC", 34], ["La Tradizione", "Vico Equense", "NA", 35], ["Taverna Centomani", "Potenza", "PZ", 36], ["Osteria del Vicolo", "Mormanno", "CS", 37], ["L'Agave", "Framura", "SP", 39], ["Io Cucino", "Bibbona", "LI", 41], ["Osteria Ca' Dei Giosi", "Covelo di Vallelaghi", "TN", 43, "Vallelaghi"]];
 const TOPX=[["Sora Maria", "Olevano", 4], ["Abraxas", "Pozzuoli", 5], ["La Brinca", "Ne (GE)", 6], ["Nuovo Macello", "Milano", 9], ["Trecca", "Roma", 20], ["Taverna del Porto", "Tricase", 21], ["Botteghe Antiche", "Putignano", 25], ["Corona Trattoria", "Palermo", 26], ["Cacciatori", "Cartosio", 29], ["Cibus", "Ceglie", 31], ["Il Capanno", "Spoleto", 32], ["ChiaroScuro", "Cagliari", 38], ["La Torre", "Cherasco", 40], ["Borrello", "Raccuja", 42], ["Storica Morelli", "Pergine", 44], ["Grotta da Concetta", "Campobasso", 45], ["Antica Trattoria del Gallo", "Gaggiano", 46]];
+const GRN=[["La Piola", "Alba", "CN"], ["Caffè La Crepa", "Isola Dovarese", "CR"], ["La Madia", "Brione", "BS"], ["Trippa", "Milano", "MI"], ["Lerchner's in Ruggen", "San Lorenzo di Sebato/St. Lorenzen", "BZ"], ["Pretzhof", "Val di Vizze/Pfitsch", "BZ"], ["Nerodiseppia", "Trieste", "TS"], ["Osteria Fratelli Pavesi", "Podenzano", "PC"], ["All'Osteria Bottega", "Bologna", "BO"], ["Futura Osteria", "Monteriggioni", "SI"], ["L'Arcangelo Vino e Cucina", "Roma", "RM"], ["Angiolina", "Pisciotta", "SA"], ["Al Convento - Casa Torrente", "Cetara", "SA"], ["La Tavernetta al San Lorenzo si Alberga", "Spezzano della Sila", "CS"], ["Buatta Cucina Popolana", "Palermo", "PA"], ["Tischi Toschi", "Taormina", "ME"], ["Arieddas - La Cucina della Marmilla", "Sanluri", "VS"]];
+const GRX=[["Consorzio", "Torino"], ["La Brinca", "Ne ("], ["Antica Trattoria del Gallo", "Gaggiano"], ["Visconti", "Ambivere"], ["Locanda Mariella", "Calestano"], ["Agra Mater", "Colmurano"], ["Il Capanno", "Spoleto"], ["Stella", "Perugia"], ["Buccia", "Sabaudia"], ["Da Cesare", "Roma"], ["Grappolo d", "Roma"], ["Nu’ Trattoria", "Acuto"], ["Sora Maria", "Olevano"], ["Vecchia Marina", "Roseto"], ["Lo Stuzzichino", "Massa Lubrense"], ["Antichi Sapori", "Andria"], ["Masseria Barbera", "Minervino"], ["Abbamele", "Mamoiada"], ["Osteria della Villetta", "Palazzolo"], ["Antica Osteria del Mirasole", "Persiceto"], ["Ai Due Platani", "Coloreto"], ["La Sangiovesa", "Santarcangelo"], ["Trattoria Da Burde", "Firenze"]];
 const MY=[...BASE,
+  ...GRN.map(t=>[t[0],t[1],t[2],PR[t[2]],RG[PR[t[2]]]||'S','Gambero Rosso, Trattorie 2025 (Quelle: Gambero Rosso International). Nicht im Guide-Bestand dieser Karte.',0,'',0,t[1],1]),
   ...TOPN.map(t=>[t[0],t[1],t[2],PR[t[2]],RG[PR[t[2]]]||'S','Il Mattino Top 50, Platz '+t[3]+'. Nicht im Guide-Bestand dieser Karte.',0,'',t[3],t[4]||t[1]]),
   ...SH.filter(w=>PR[w.pv]&&!inBase(w)).map(w=>[w.n,w.o,w.pv,PR[w.pv],RG[PR[w.pv]]||'S',w.note||'',0,w.id]),
   ...OWN.map(w=>[w.n,w.o,w.pv,PR[w.pv],RG[PR[w.pv]]||'S',w.note||'',1,''])];
 D.items.forEach((it,n)=>it.oid=n);
-MY.forEach(([n,o,pv,r,g,note,u,sid,tp,lk])=>{const z=GZ.find(q=>q[0]===(lk||o)&&q[1]===pv);if(!z)return;
+MY.forEach(([n,o,pv,r,g,note,u,sid,tp,lk,gr])=>{const z=GZ.find(q=>q[0]===(lk||o)&&q[1]===pv);if(!z)return;
   const ll=[z[2],z[3]],x=+((z[2]-5.8)*Math.cos(42.5*Math.PI/180)*100).toFixed(1),y=+((47.2-z[3])*100).toFixed(1);
   let at=D.items.map(i=>i.r).lastIndexOf(r);at=at<0?D.items.length-1:at;
-  D.items.splice(at+1,0,{n,o:`${o} (${pv})`,r,g,x,y,c:1,a:0,mine:tp?0:1,top:tp||0,note,u,sid});LL.splice(at+1,0,ll)});
+  D.items.splice(at+1,0,{n,o:`${o} (${pv})`,r,g,x,y,c:1,a:0,mine:(tp||gr)?0:1,top:tp||0,gr:gr||0,note,u,sid});LL.splice(at+1,0,ll)});
 D.items.forEach((it,n)=>it.id=n);
 TOPX.forEach(([nm,ci,rk])=>{const i=D.items.find(x=>!x.mine&&!x.top&&x.n.includes(nm)&&x.o.includes(ci));if(i){i.top=rk;i.note='Il Mattino Top 50, Platz '+rk+'. Auch im Guide-Bestand.'}});
+GRX.forEach(([nm,ci])=>{const i=D.items.find(x=>x.n.includes(nm)&&x.o.includes(ci));if(i){i.gr=1;i.note=(i.note?i.note+' ':'')+'Gambero Rosso, Trattorie 2025.'}});
 {const m=new Map();D.items.forEach(i=>{const k=i.x+'|'+i.y;(m.get(k)||m.set(k,[]).get(k)).push(i)});
-  m.forEach(a=>{if(a.some(i=>i.mine||i.top))a.forEach((i,k)=>{i.c=a.length;i.a=-Math.PI/2+2*Math.PI*k/a.length})})}
+  m.forEach(a=>{if(a.some(i=>i.mine||i.top||i.gr))a.forEach((i,k)=>{i.c=a.length;i.a=-Math.PI/2+2*Math.PI*k/a.length})})}
 D.W=950;D.H=1062;D.items.forEach(i=>{i.px=i.x;i.py=i.y});
 const SHORT={N:'Nord',M:'Mitte',S:'Süd'};
 const GN={N:'Norditalien',M:'Mittelitalien',S:'Süditalien und Inseln'};
@@ -261,7 +266,7 @@ D.items.forEach(i=>{const base=i.o.replace(/ \(.*$/,'');
   let x=i.n+' '+i.o+' '+i.r+' '+(RA[i.r]||'')+' '+GA[i.g];
   if(EX[base])x+=' '+EX[base];
   for(const [a,b] of EXC)if(base.includes(a))x+=' '+b;
-  if(i.mine)x+=' eigene meine eigenes '+(i.note||'');if(i.top)x+=' top 50 top50 mattino platz '+i.top;i.k=normS(x)});
+  if(i.mine)x+=' eigene meine eigenes '+(i.note||'');if(i.top)x+=' top 50 top50 mattino platz '+i.top;if(i.gr)x+=' gambero rosso trattorie 2025';i.k=normS(x)});
 const byId=D.items;
 
 /* ---- Merkliste (nur auf diesem Gerät) ---- */
@@ -274,7 +279,7 @@ function saveFavs(){try{localStorage.setItem('osterie27-fav2',JSON.stringify([..
 /* ---- Filter ---- */
 let flt={q:'',c:'all'};
 const regOrder=[...new Set(D.items.map(i=>i.r))];
-const chipDefs=[['all','Alle'],['t:1','Top 50 ('+D.items.filter(i=>i.top).length+')'],['g:N','Nord'],['g:M','Mitte'],['g:S','Süd'],['sep'],...regOrder.map(r=>['r:'+r,r])];
+const chipDefs=[['all','Alle'],['t:1','Top 50 ('+D.items.filter(i=>i.top).length+')'],['gr:1','Gambero Rosso ('+D.items.filter(i=>i.gr).length+')'],['g:N','Nord'],['g:M','Mitte'],['g:S','Süd'],['sep'],...regOrder.map(r=>['r:'+r,r])];
 const chipsEl=$('#chips');
 chipDefs.forEach(([k,l])=>{
   if(k==='sep'){const s=document.createElement('span');s.className='sep';chipsEl.appendChild(s);return}
@@ -285,6 +290,7 @@ chipsEl.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)ret
 const match=i=>{
   const c=flt.c;
   if(c==='t:1'&&!i.top)return false;
+  if(c==='gr:1'&&!i.gr)return false;
   if(c.startsWith('g:')&&i.g!==c.slice(2))return false;
   if(c.startsWith('r:')&&i.r!==c.slice(2))return false;
   if(flt.q){for(const w of flt.q.split(/\s+/))if(w&&!(' '+i.k).includes(' '+w))return false}
@@ -328,7 +334,7 @@ const gC=document.createElementNS(NS,'g');gD.parentNode.insertBefore(gC,gD);
 const CLS=[];{const m=new Map();D.items.forEach(i=>{const k=i.x+'|'+i.y;(m.get(k)||m.set(k,[]).get(k)).push(i)});
   m.forEach(a=>{if(a.length<5)return;const d=document.createElementNS(NS,'circle'),t=document.createElementNS(NS,'text'),u=document.createElementNS(NS,'text');
     d.setAttribute('class','cl');t.setAttribute('class','clt');u.setAttribute('class','clt');t.textContent=a[0].o.replace(/ \(.*$/,'')+' · '+a.length;gC.append(d,t);CLS.push({d,t,x:a[0].x,y:a[0].y,c:a.length,ids:a.map(i=>i.id)})})}
-D.items.forEach(i=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',i.x);c.setAttribute('cy',i.y);c.setAttribute('class',i.mine?'dot mine':i.top?'dot top':'dot');gD.appendChild(c);dots.push(c);
+D.items.forEach(i=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',i.x);c.setAttribute('cy',i.y);c.setAttribute('class',i.mine?'dot mine':i.top?'dot top':i.gr?'dot gr':'dot');gD.appendChild(c);dots.push(c);
   const t=document.createElementNS(NS,'text');t.setAttribute('x',i.x);t.setAttribute('y',i.y);t.setAttribute('class','lb');t.textContent=i.n;t.style.display='none';gL.appendChild(t);lbls.push(t)});
 const ring=document.createElementNS(NS,'circle'),core=document.createElementNS(NS,'circle');
 const ogd=document.createElementNS(NS,'circle'),ogt=document.createElementNS(NS,'text');
@@ -488,7 +494,7 @@ function sheetHtml(i){
   const f=favs.has(i.id);
   return `<div class="grab"></div><button class="x" id="sx" aria-label="Schliessen">×</button>
   <h2>${esc(i.n)}</h2><div class="sub">${esc(i.o)}</div>${i.note?`<div class="sub" style="margin-top:6px;color:var(--ink)">${esc(i.note)}</div>`:''}
-  <div class="tags">${i.top?`<span class="tag top">Top 50 · Platz ${i.top}</span>`:''}${i.mine?'<span class="tag" style="background:var(--mine);color:#fff">Eigenes Lokal</span>':''}<span class="tag">${esc(i.r)}</span><span class="tag">${GN[i.g]}</span></div>
+  <div class="tags">${i.top?`<span class="tag top">Top 50 · Platz ${i.top}</span>`:''}${i.gr?`<span class="tag top">Gambero Rosso 2025</span>`:''}${i.mine?'<span class="tag" style="background:var(--mine);color:#fff">Eigenes Lokal</span>':''}<span class="tag">${esc(i.r)}</span><span class="tag">${GN[i.g]}</span></div>
   <div class="acts">
     <a class="btn pri" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${q}">Google Maps</a>
     <button class="btn pri" id="snear">Lokale in der Nähe</button>
@@ -518,7 +524,7 @@ sheet.addEventListener('click',e=>{
     const b=$('#sf');b.setAttribute('aria-pressed',favs.has(id));b.textContent=favs.has(id)?'★ Gemerkt':'☆ Merken';renderFav();schedule()}});
 
 /* ---- Listen ---- */
-function rowHtml(i){return `<button class="row gut" data-id="${i.id}"><span class="t"><div class="n">${esc(i.n)}${i.top?` <span class="tag top" style="font-weight:700">Top 50 · ${i.top}</span>`:''}${i.mine?' <span class="tag" style="background:var(--mine);color:#fff;font-weight:400">Eigenes</span>':''}</div><div class="o">${esc(i.o)}</div></span>${favs.has(i.id)?'<span class="st" aria-label="Gemerkt">★</span>':''}</button>`}
+function rowHtml(i){return `<button class="row gut" data-id="${i.id}"><span class="t"><div class="n">${esc(i.n)}${i.top?` <span class="tag top" style="font-weight:700">Top 50 · ${i.top}</span>`:''}${i.gr?` <span class="tag top" style="font-weight:700">Gambero Rosso</span>`:''}${i.mine?' <span class="tag" style="background:var(--mine);color:#fff;font-weight:400">Eigenes</span>':''}</div><div class="o">${esc(i.o)}</div></span>${favs.has(i.id)?'<span class="st" aria-label="Gemerkt">★</span>':''}</button>`}
 function groupHtml(list){let h='',cur=null,buf=[];
   const flush=()=>{if(cur!==null)h+=`<h3 class="gut"><span>${esc(cur)}</span><span>${buf.length}</span></h3>`+buf.map(rowHtml).join('')};
   list.forEach(i=>{if(i.r!==cur){flush();cur=i.r;buf=[]}buf.push(i)});flush();return h}
@@ -658,5 +664,4 @@ try{const a=sessionStorage.getItem('osterie27-after');if(a){sessionStorage.remov
 </script>
 
 <script>if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
-
 </body></html>
